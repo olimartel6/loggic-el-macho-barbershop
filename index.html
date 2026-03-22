@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="El Macho Barbershop - L'exp&eacute;rience barbier authentique &agrave; Qu&eacute;bec. Coupes de cheveux, taille de barbe, rasage &agrave; la serviette chaude. 300 Rue Racine, Qu&eacute;bec.">
+  <meta name="theme-color" content="#0F172A">
+  <title>El Macho Barbershop | Barbier Premium &agrave; Qu&eacute;bec</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #2c3345;
+      --secondary: #D9B26E;
+      --cta: #D9B26E;
+      --bg-dark: #0F172A;
+      --bg-card: #1E293B;
+      --bg-card-hover: #263348;
+      --text-white: #FFFFFF;
+      --text-slate: #CBD5E1;
+      --text-slate-dim: #94A3B8;
+      --accent-gold: #D4A853;
+      --ring-focus: #F59E0B;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .fade-in { opacity: 1 !important; transform: none !important; transition: none !important; }
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-white);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--ring-focus);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ===== NAV ===== */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 16px 0;
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .nav.scrolled {
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(217, 178, 110, 0.15);
+    }
+
+    .nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.03em;
+      color: var(--accent-gold);
+    }
+
+    .nav-logo svg {
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: none;
+      list-style: none;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-slate);
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-gold);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background: var(--cta);
+      color: var(--text-white);
+      font-size: 0.875rem;
+      font-weight: 600;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      min-height: 44px;
+      min-width: 44px;
+    }
+
+    .nav-cta:hover {
+      background: #EA580C;
+      transform: translateY(-1px);
+    }
+
+    @media (min-width: 768px) {
+      .nav-links { display: flex; }
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(15, 23, 42, 0.75) 0%,
+        rgba(15, 23, 42, 0.60) 40%,
+        rgba(15, 23, 42, 0.85) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 120px 20px 80px;
+      max-width: 720px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: rgba(217, 178, 110, 0.15);
+      border: 1px solid rgba(217, 178, 110, 0.3);
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--secondary);
+      margin-bottom: 24px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .hero-badge svg {
+      flex-shrink: 0;
+    }
+
+    .hero-title {
+      font-size: clamp(2.25rem, 6vw, 4rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .hero-title span {
+      display: block;
+      background: linear-gradient(135deg, var(--accent-gold) 0%, var(--secondary) 50%, var(--primary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(0.95rem, 2vw, 1.15rem);
+      font-weight: 300;
+      color: var(--text-slate);
+      margin-bottom: 12px;
+      letter-spacing: 0.01em;
+    }
+
+    .hero-tagline {
+      font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+      font-weight: 400;
+      color: var(--text-slate);
+      margin-bottom: 40px;
+      line-height: 1.5;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 36px;
+      background: linear-gradient(135deg, var(--cta), #DC6A15);
+      color: var(--text-white);
+      font-size: 1.05rem;
+      font-weight: 600;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      min-height: 52px;
+      box-shadow: 0 4px 24px rgba(217, 178, 110, 0.3);
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(217, 178, 110, 0.45);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 32px;
+      background: transparent;
+      color: var(--accent-gold);
+      font-size: 0.95rem;
+      font-weight: 500;
+      border-radius: 12px;
+      border: 1.5px solid rgba(212, 168, 83, 0.4);
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+      min-height: 48px;
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(212, 168, 83, 0.08);
+      border-color: var(--accent-gold);
+    }
+
+    @media (min-width: 480px) {
+      .hero-ctas {
+        flex-direction: row;
+        justify-content: center;
+      }
+      .btn-primary, .btn-secondary {
+        width: auto;
+      }
+    }
+
+    /* ===== SECTION COMMON ===== */
+    .section {
+      padding: 80px 0;
+    }
+
+    @media (min-width: 768px) {
+      .section { padding: 100px 0; }
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      line-height: 1.15;
+    }
+
+    .section-desc {
+      font-size: 1rem;
+      color: var(--text-slate);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .section-header .section-desc {
+      margin: 0 auto;
+    }
+
+    .gold-line {
+      width: 48px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-radius: 2px;
+      margin: 0 auto 16px;
+    }
+
+    /* ===== SERVICES ===== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 480px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 768px) {
+      .services-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(5, 1fr); }
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 32px 24px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(217, 178, 110, 0.25);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .service-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 20px;
+      background: rgba(217, 178, 110, 0.1);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .service-icon svg {
+      color: var(--primary);
+    }
+
+    .service-name {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .service-price {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      margin-bottom: 4px;
+    }
+
+    .service-from {
+      font-size: 0.8rem;
+      color: var(--text-slate-dim);
+      font-weight: 400;
+    }
+
+    /* ===== WHY US ===== */
+    .why-section {
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.4) 0%, rgba(15, 23, 42, 0) 100%);
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 480px) {
+      .trust-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 768px) {
+      .trust-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .trust-card {
+      text-align: center;
+      padding: 32px 20px;
+      background: var(--bg-card);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      transition: border-color 0.25s;
+    }
+
+    .trust-card:hover {
+      border-color: rgba(217, 178, 110, 0.2);
+    }
+
+    .trust-icon {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 20px;
+      background: rgba(217, 178, 110, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .trust-icon svg {
+      color: var(--secondary);
+    }
+
+    .trust-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      margin-bottom: 4px;
+    }
+
+    .trust-label {
+      font-size: 0.9rem;
+      color: var(--text-slate);
+      font-weight: 400;
+    }
+
+    /* ===== GALLERY ===== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 480px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 768px) {
+      .gallery-grid {
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: auto auto;
+      }
+      .gallery-item:first-child {
+        grid-column: span 2;
+        grid-row: span 2;
+      }
+    }
+
+    .gallery-item {
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 4/3;
+    }
+
+    .gallery-item:first-child {
+      aspect-ratio: auto;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .gallery-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.4) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    /* ===== CTA SECTION ===== */
+    .cta-section {
+      background: linear-gradient(135deg, rgba(217, 178, 110, 0.08) 0%, rgba(15, 23, 42, 1) 100%);
+    }
+
+    .cta-wrapper {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .cta-wrapper { grid-template-columns: 1fr 1fr; }
+    }
+
+    .cta-content .section-desc {
+      margin-bottom: 32px;
+    }
+
+    .cta-phone {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .cta-phone-icon {
+      width: 52px;
+      height: 52px;
+      background: rgba(217, 178, 110, 0.15);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cta-phone-icon svg {
+      color: var(--cta);
+    }
+
+    .cta-phone-number {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-white);
+    }
+
+    .cta-phone-label {
+      font-size: 0.8rem;
+      color: var(--text-slate-dim);
+      font-weight: 500;
+    }
+
+    .cta-address {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: var(--text-slate);
+      font-size: 0.95rem;
+      margin-bottom: 32px;
+    }
+
+    .cta-address svg {
+      color: var(--primary);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .cta-map {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      aspect-ratio: 4/3;
+      background: var(--bg-card);
+    }
+
+    .cta-map iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: #0B1120;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 56px 0 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid { grid-template-columns: 2fr 1fr 1fr; }
+    }
+
+    .footer-brand .nav-logo {
+      margin-bottom: 16px;
+    }
+
+    .footer-desc {
+      font-size: 0.9rem;
+      color: var(--text-slate-dim);
+      line-height: 1.7;
+      max-width: 320px;
+    }
+
+    .footer-heading {
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-slate);
+      margin-bottom: 20px;
+    }
+
+    .footer-hours {
+      list-style: none;
+    }
+
+    .footer-hours li {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      font-size: 0.875rem;
+      color: var(--text-slate-dim);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .footer-hours li span:last-child {
+      color: var(--text-slate);
+      font-weight: 500;
+    }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      font-size: 0.875rem;
+      color: var(--text-slate-dim);
+    }
+
+    .footer-contact-item svg {
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .footer-contact-item a {
+      color: var(--text-slate);
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+
+    .footer-contact-item a:hover {
+      color: var(--accent-gold);
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .social-link {
+      width: 44px;
+      height: 44px;
+      background: var(--bg-card);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, transform 0.15s;
+      cursor: pointer;
+    }
+
+    .social-link:hover {
+      background: rgba(217, 178, 110, 0.15);
+      transform: translateY(-2px);
+    }
+
+    .social-link svg {
+      color: var(--text-slate);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 24px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-slate-dim);
+    }
+
+    /* ===== ANIMATIONS ===== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-in-delay-1 { transition-delay: 0.1s; }
+    .fade-in-delay-2 { transition-delay: 0.2s; }
+    .fade-in-delay-3 { transition-delay: 0.3s; }
+    .fade-in-delay-4 { transition-delay: 0.4s; }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-dark);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--bg-card);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav" role="navigation" aria-label="Navigation principale">
+    <div class="container">
+      <a href="#" class="nav-logo" aria-label="El Macho Barbershop - Accueil">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v18"/><path d="M5 3c2.5 2 5 2 7.5 0"/><path d="M5 9c2.5 2 5 2 7.5 0"/><path d="M5 15c2.5 2 5 2 7.5 0"/><path d="M19 3v18"/><path d="M19 3c-2.5 2-5 2-7.5 0"/><path d="M19 9c-2.5 2-5 2-7.5 0"/><path d="M19 15c-2.5 2-5 2-7.5 0"/></svg>
+        EL MACHO
+      </a>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#pourquoi">Pourquoi nous</a></li>
+        <li><a href="#galerie">Galerie</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="tel:5818880891" class="nav-cta" aria-label="Appeler maintenant au 581-888-0891">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Appeler
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <img src="https://images.unsplash.com/photo-1585747860019-8e79be754e85?w=1600&q=80&auto=format" alt="Int&eacute;rieur d'un salon de barbier premium avec fauteuils en cuir" width="1600" height="900" loading="eager">
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        4.8/5 &mdash; 286 avis Google
+      </div>
+      <h1 class="hero-title">
+        <span>El Macho</span>
+        Barbershop
+      </h1>
+      <p class="hero-subtitle">Barbier Premium &agrave; Qu&eacute;bec depuis 2015</p>
+      <p class="hero-tagline">L'exp&eacute;rience barbier authentique &agrave; Qu&eacute;bec</p>
+      <div class="hero-ctas">
+        <a href="tel:5818880891" class="btn-primary" aria-label="Appeler pour r&eacute;server au 581-888-0891">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          R&eacute;servez maintenant
+        </a>
+        <a href="#services" class="btn-secondary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          Voir nos services
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="gold-line"></div>
+        <span class="section-label">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><path d="M6 9v12"/><circle cx="18" cy="18" r="3"/><path d="M18 15V3"/></svg>
+          Nos services
+        </span>
+        <h2 class="section-title">Des services taill&eacute;s sur mesure</h2>
+        <p class="section-desc">Chaque service est r&eacute;alis&eacute; avec pr&eacute;cision par nos barbiers exp&eacute;riment&eacute;s, dans une ambiance d&eacute;tendue et authentique.</p>
+      </div>
+      <div class="services-grid">
+
+        <!-- Service 1 -->
+        <div class="service-card fade-in fade-in-delay-1">
+          <div class="service-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v7a6 6 0 0 0 6 6 6 6 0 0 0 6-6V3"/><path d="M4 21c0-2 2-4 6-4h4c4 0 6 2 6 4"/></svg>
+          </div>
+          <h3 class="service-name">Coupe homme</h3>
+          <div class="service-price">30$</div>
+          <div class="service-from">&agrave; partir de</div>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="service-card fade-in fade-in-delay-2">
+          <div class="service-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v18"/><path d="M5 3c2.5 2 5 2 7.5 0"/><path d="M5 9c2.5 2 5 2 7.5 0"/><path d="M5 15c2.5 2 5 2 7.5 0"/><path d="M19 3v18"/><path d="M19 3c-2.5 2-5 2-7.5 0"/><path d="M19 9c-2.5 2-5 2-7.5 0"/><path d="M19 15c-2.5 2-5 2-7.5 0"/></svg>
+          </div>
+          <h3 class="service-name">Taille de barbe</h3>
+          <div class="service-price">20$</div>
+          <div class="service-from">&agrave; partir de</div>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="service-card fade-in fade-in-delay-3">
+          <div class="service-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          </div>
+          <h3 class="service-name">Rasage serviette chaude</h3>
+          <div class="service-price">35$</div>
+          <div class="service-from">&agrave; partir de</div>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="service-card fade-in fade-in-delay-4">
+          <div class="service-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+          </div>
+          <h3 class="service-name">Coupe enfant</h3>
+          <div class="service-price">22$</div>
+          <div class="service-from">&agrave; partir de</div>
+        </div>
+
+        <!-- Service 5 -->
+        <div class="service-card fade-in fade-in-delay-4">
+          <div class="service-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 12-8.5 8.5c-.83.83-2.17.83-3 0 0 0 0 0 0 0a2.12 2.12 0 0 1 0-3L12 9"/><path d="M17.64 15 22 10.64"/><path d="m20.91 11.7-1.25-1.25c-.6-.6-.93-1.4-.93-2.25v-.86L16.01 4.6a5.56 5.56 0 0 0-3.94-1.64H9l.92.82A6.18 6.18 0 0 1 12 8.4v1.56l2 2h2.47l2.26 1.91"/></svg>
+          </div>
+          <h3 class="service-name">Coupe + Barbe</h3>
+          <div class="service-price">45$</div>
+          <div class="service-from">combo populaire</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="section why-section" id="pourquoi">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="gold-line"></div>
+        <span class="section-label">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+          Pourquoi El Macho
+        </span>
+        <h2 class="section-title">La r&eacute;f&eacute;rence barbier &agrave; Qu&eacute;bec</h2>
+        <p class="section-desc">Depuis des ann&eacute;es, nous offrons un service de qualit&eacute; sup&eacute;rieure dans un cadre unique qui fait notre r&eacute;putation.</p>
+      </div>
+      <div class="trust-grid">
+
+        <div class="trust-card fade-in fade-in-delay-1">
+          <div class="trust-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="#F59E0B"/></svg>
+          </div>
+          <div class="trust-value">4.8/5</div>
+          <div class="trust-label">286 avis Google</div>
+        </div>
+
+        <div class="trust-card fade-in fade-in-delay-2">
+          <div class="trust-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="trust-value">10+ ans</div>
+          <div class="trust-label">Barbiers exp&eacute;riment&eacute;s</div>
+        </div>
+
+        <div class="trust-card fade-in fade-in-delay-3">
+          <div class="trust-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="trust-value">Sans RDV</div>
+          <div class="trust-label">Sans rendez-vous accept&eacute;</div>
+        </div>
+
+        <div class="trust-card fade-in fade-in-delay-4">
+          <div class="trust-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+          </div>
+          <div class="trust-value">Unique</div>
+          <div class="trust-label">Ambiance authentique</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section" id="galerie">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="gold-line"></div>
+        <span class="section-label">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+          Notre univers
+        </span>
+        <h2 class="section-title">L'ambiance El Macho</h2>
+        <p class="section-desc">Un espace con&ccedil;u pour l'homme moderne. D&eacute;couvrez notre salon et laissez-vous inspirer.</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item fade-in">
+          <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=800&q=80&auto=format" alt="Int&eacute;rieur du salon El Macho Barbershop avec fauteuils de barbier classiques" width="800" height="600" loading="lazy">
+        </div>
+        <div class="gallery-item fade-in fade-in-delay-1">
+          <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=80&auto=format" alt="Barbier r&eacute;alisant une coupe de cheveux pr&eacute;cise" width="600" height="450" loading="lazy">
+        </div>
+        <div class="gallery-item fade-in fade-in-delay-2">
+          <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&q=80&auto=format" alt="Outils de barbier traditionnels et produits de soin" width="600" height="450" loading="lazy">
+        </div>
+        <div class="gallery-item fade-in fade-in-delay-3">
+          <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&q=80&auto=format" alt="D&eacute;tail d'une taille de barbe professionnelle" width="600" height="450" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section cta-section" id="contact">
+    <div class="container">
+      <div class="cta-wrapper">
+        <div class="cta-content fade-in">
+          <div class="gold-line" style="margin:0 0 16px"></div>
+          <span class="section-label">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+            Passez nous voir
+          </span>
+          <h2 class="section-title">Pr&ecirc;t pour une coupe?</h2>
+          <p class="section-desc">Venez vivre l'exp&eacute;rience El Macho. Sans rendez-vous ou appelez-nous pour r&eacute;server votre place.</p>
+
+          <div class="cta-phone">
+            <div class="cta-phone-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="cta-phone-label">Appelez-nous</div>
+              <a href="tel:5818880891" class="cta-phone-number" style="cursor:pointer">581-888-0891</a>
+            </div>
+          </div>
+
+          <div class="cta-address">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>300 Rue Racine, Qu&eacute;bec, QC G2B 1E8</span>
+          </div>
+
+          <a href="tel:5818880891" class="btn-primary" style="max-width:100%">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            R&eacute;servez maintenant &mdash; 581-888-0891
+          </a>
+        </div>
+
+        <div class="cta-map fade-in fade-in-delay-2">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2731.5!2d-71.26!3d46.82!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2s300+Rue+Racine+Qu%C3%A9bec+QC+G2B+1E8!5e0!3m2!1sfr!2sca!4v1700000000000"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Emplacement de El Macho Barbershop sur la carte"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <div class="nav-logo">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v18"/><path d="M5 3c2.5 2 5 2 7.5 0"/><path d="M5 9c2.5 2 5 2 7.5 0"/><path d="M5 15c2.5 2 5 2 7.5 0"/><path d="M19 3v18"/><path d="M19 3c-2.5 2-5 2-7.5 0"/><path d="M19 9c-2.5 2-5 2-7.5 0"/><path d="M19 15c-2.5 2-5 2-7.5 0"/></svg>
+            EL MACHO BARBERSHOP
+          </div>
+          <p class="footer-desc">L'exp&eacute;rience barbier authentique &agrave; Qu&eacute;bec. Un savoir-faire traditionnel dans un cadre moderne et styl&eacute;.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-link" aria-label="Facebook">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="TikTok">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Heures d'ouverture</h3>
+          <ul class="footer-hours">
+            <li><span>Lundi - Vendredi</span><span>9h - 19h</span></li>
+            <li><span>Samedi</span><span>9h - 15h30</span></li>
+            <li><span>Dimanche</span><span>Ferm&eacute;</span></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Contact</h3>
+          <div class="footer-contact-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <a href="tel:5818880891">581-888-0891</a>
+          </div>
+          <div class="footer-contact-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>300 Rue Racine<br>Qu&eacute;bec, QC G2B 1E8</span>
+          </div>
+        </div>
+
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 El Macho Barbershop. Tous droits r&eacute;serv&eacute;s.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar scroll effect
+    (function() {
+      var nav = document.getElementById('nav');
+      var scrolled = false;
+      function checkScroll() {
+        var shouldBeScrolled = window.scrollY > 40;
+        if (shouldBeScrolled !== scrolled) {
+          scrolled = shouldBeScrolled;
+          nav.classList.toggle('scrolled', scrolled);
+        }
+      }
+      window.addEventListener('scroll', checkScroll, { passive: true });
+      checkScroll();
+    })();
+
+    // Intersection Observer for fade-in animations
+    (function() {
+      var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced) {
+        document.querySelectorAll('.fade-in').forEach(function(el) {
+          el.classList.add('visible');
+        });
+        return;
+      }
+
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -40px 0px'
+      });
+
+      document.querySelectorAll('.fade-in').forEach(function(el) {
+        observer.observe(el);
+      });
+    })();
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(function(link) {
+      link.addEventListener('click', function(e) {
+        var target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
